@@ -25,7 +25,7 @@ Each run below has an independent evaluation record with the full-precision metr
 
 ## Using the M3 checkpoint
 
-All five M3 runs used the text encoder from step 4,300. We compared checkpoints on 17,801 validation queries and chose retrieval settings on 2,000 validation queries. The [benchmark instructions](RUN_ATOMIC.md) describe how to run the two-stage, 10,000-candidate setting with the checkpoint and the prepared test gallery. The [repository usage example](../README.md#quick-start) searches a gallery of your own image embeddings.
+All five M3 runs used the text encoder from step 4,300. We compared checkpoints on 17,801 validation queries and chose retrieval settings on 2,000 validation queries. To regenerate the `m3_rich3_k10k` row, download the published gallery and test inputs, then run two-stage retrieval with 10,000 candidates per entity. [Full benchmark commands](RUN_ATOMIC.md) · [Search a gallery of your own embeddings](../README.md#quick-start)
 
 ## Earlier checkpoints
 

@@ -1,0 +1,414 @@
+{
+  "gallery_rows": 3410919,
+  "dimension": 1024,
+  "dtype": "<f4",
+  "image_ids": {
+    "name": "gallery_ids.json",
+    "bytes": 136436760,
+    "sha256": "5e7e501e38a48bf9c56e97f00df1059eec77b2c55862e2786211745ccdb44092"
+  },
+  "shards": [
+    {
+      "name": "gallery-000.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "56317700dab5cd0db4efbfe1866a21e2753fa805d4afca187583049dd4c82969"
+    },
+    {
+      "name": "gallery-001.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "0f445358ee590182c69cb802853aa50e1812ab9625339570d241f0d38fe69bba"
+    },
+    {
+      "name": "gallery-002.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "3a58a4bef5b52d474f82707009fdbd9ca541b9d3308665b0038c88d94924a11d"
+    },
+    {
+      "name": "gallery-003.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "8c833ce74dab8e7820209fa7ec1dbbd7148ee574c38d0a01a075a155c9bf86ac"
+    },
+    {
+      "name": "gallery-004.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "72939118f1f982979dca2c94d1f54acfba103c4eeea6a312f6f80cf8fae7e679"
+    },
+    {
+      "name": "gallery-005.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "05df2d555372028fe9198747cc9f93e0678eaa076852c36c9ca1129f9de56cca"
+    },
+    {
+      "name": "gallery-006.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "39ee90d3cf7b16b9b9e76295635b0e130b5366f441bee054c48222d045f5d209"
+    },
+    {
+      "name": "gallery-007.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "f32021d32b246c708dac3078313238058a9c41b1de3b103957b10adbfe9279e6"
+    },
+    {
+      "name": "gallery-008.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "ac639166ee080a3334bbc283ee374540f119681a8c58b30d56701811eb07e327"
+    },
+    {
+      "name": "gallery-009.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "3aff1eabc1be8ff3913ec2897c43571b81adc298070223abf701ede6831d84d9"
+    },
+    {
+      "name": "gallery-010.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "7f6fea9a4c5d5810cd0fc8a037fc45535ee8381d84fbf57e0fa53cad0f5db0ca"
+    },
+    {
+      "name": "gallery-011.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "5d416e12338e4e4dcdc77c0b33244582696ee3771f71df004a4d97f434955fd4"
+    },
+    {
+      "name": "gallery-012.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "cb13c087281ad603b05422db51a8364e183b678250d4c3292921ab92053dc92a"
+    },
+    {
+      "name": "gallery-013.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "03a129c67ff7e131a59850b3dc1a6992a4ae2a052e737d7317ae6a514e12a5c8"
+    },
+    {
+      "name": "gallery-014.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "fd55af919c15b020ba20e4677d503a6f510ec45263d2671e3329ba1c699a1d32"
+    },
+    {
+      "name": "gallery-015.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "2dc15a6523970ba9a0ac589937bf75201de3ea019baa0393d32046bad89c8837"
+    },
+    {
+      "name": "gallery-016.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "be5859556ad231b7427c48cba7060e9c30c8d846a3f25aa5e2d1c9ac6ef91d51"
+    },
+    {
+      "name": "gallery-017.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "ce1432c9dec826330cbbb90f84e85023e8e44c2c9edc222d3e920f9bb0b2f92a"
+    },
+    {
+      "name": "gallery-018.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "5da7039b6a9820553cf138f54c886b318bb3962dc38288c3022ff1e4a9cfac67"
+    },
+    {
+      "name": "gallery-019.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "246650bce5e1d913ae53d3a37e0fa9dc495ef49e3b31a0f31f739c0b3f3f80f9"
+    },
+    {
+      "name": "gallery-020.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "ff00e8c5b056eb6e80ea84a90cea43056804df220e67a18fe6ee3a96497039d6"
+    },
+    {
+      "name": "gallery-021.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "738613f13c9308db4220c9b8462c15ef2838f2888627f5ae2b2670ad64e0fdc9"
+    },
+    {
+      "name": "gallery-022.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "03f505dfcc3d8c548fd3855b9dd7bf6108d9944b8f61f722585fda2bd4200a99"
+    },
+    {
+      "name": "gallery-023.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "5095511af4e85cf192552b0c03c3fefcf1af9288e0f1900d25218f06a42873b8"
+    },
+    {
+      "name": "gallery-024.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "ce28e240c4388d335937dbd42056771005af6bf05ad7c3befce5e1b2b455d51f"
+    },
+    {
+      "name": "gallery-025.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "6f7e1f49a23ad81a912aeb260eb347c65d66bad26cf1b78c54d52b5b428c92f8"
+    },
+    {
+      "name": "gallery-026.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "79f8da54c51339b83575cd74b55ea2de5fe6c4f212bc64062d853835f515ffbc"
+    },
+    {
+      "name": "gallery-027.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "6d66da3c00c1c8f35d577b4e6b53c2e26de2a26062daf2dc9cd39085bfbf502c"
+    },
+    {
+      "name": "gallery-028.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "e54572a52011ebbd518ba0bfb2295e953a4955d61985c215e11344e84344bb0c"
+    },
+    {
+      "name": "gallery-029.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "de05ee7504becdd6bb6e195086599332ca30a9851503095a155c9c82b31016da"
+    },
+    {
+      "name": "gallery-030.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "7e05b9c9b7ed24f500cd7e9eb59ed2d62e8f2ee386ad45c8ad018853fff0a085"
+    },
+    {
+      "name": "gallery-031.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "b2ada8cc882f17e0500ebcc8ded0c85ef120e984b89f42f22ebfa0be3a6726c8"
+    },
+    {
+      "name": "gallery-032.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "ba74ec96b6788dabbc2348871aa0af55f0da6dddeb72ec0e292bd3f707016257"
+    },
+    {
+      "name": "gallery-033.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "de8f4405320e24d6985637c98a5ef41f581f1bd887b26009de6e9074c39f760e"
+    },
+    {
+      "name": "gallery-034.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "dcf950e64daf70d8cbff7f79155c67dc8ae68ba414038afcf602f9812a55b48a"
+    },
+    {
+      "name": "gallery-035.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "084e4aeef2c4830ca5186f8317ab399522079d8b57ccff65582b9149a95500fd"
+    },
+    {
+      "name": "gallery-036.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "fc23f5132b09b46253d0b4440d0ed2fe626b7563f59daca07a72473a48c801b4"
+    },
+    {
+      "name": "gallery-037.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "02115401d9fc1438730d926c97e107b75b89fbf2b0a520bc3a077db6546218bb"
+    },
+    {
+      "name": "gallery-038.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "fa1195580c803b744b437dcc0e841ca285341a688dd42d38a7a5e0abddf91657"
+    },
+    {
+      "name": "gallery-039.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "414ce64b38352758b829edb4ebf4d73b86fe8318e3d7454dc3a2f8fa77354a37"
+    },
+    {
+      "name": "gallery-040.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "4dc86357822ba659ca9aa1accbcdff3fe8416ff0ed1405edc94f52c6647fe1ba"
+    },
+    {
+      "name": "gallery-041.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "c5404c010a0a65c96631aac88486249fe9826da3cf893826a08b3281e20aae91"
+    },
+    {
+      "name": "gallery-042.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "6de15190a2cc56d65920f0c7bd5eacdd32049192672432330c5e215ef7eb5c2b"
+    },
+    {
+      "name": "gallery-043.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "cb9856a26bb5d6b5acef046712f0be27b08dd3caaf991935c0f6fb78df149b38"
+    },
+    {
+      "name": "gallery-044.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "73bf01fdb3d20c0edd0a13b6d6c0aa14bd40655b4602cdc90af80ab61a95450b"
+    },
+    {
+      "name": "gallery-045.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "80ccf6b6e6ebf0ce5635626e3494c4035742d69b6db1d419aab9959f03cbf7fd"
+    },
+    {
+      "name": "gallery-046.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "c0f52be878ea118c498a1a88f20ea24b7cb631dd3bd8e4bb1dc4191df5774917"
+    },
+    {
+      "name": "gallery-047.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "a6e02d8489d384fd1cd4c12a906a9cbb831119345fc4e37c7d5b29d4cac559f7"
+    },
+    {
+      "name": "gallery-048.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "7fcdda40199e7ad3efe51a5e90bbe45dd31cf0455cc4899107fbf531caabf96c"
+    },
+    {
+      "name": "gallery-049.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "b78016c734b96ef2bb34fe0b1474e49eab173d3f08055ec94e4a9ee7b2eab191"
+    },
+    {
+      "name": "gallery-050.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "78221235f7a63e19fa1bfe124979511f8f296ce39bdcf6c51db4f983ad1ef010"
+    },
+    {
+      "name": "gallery-051.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "398b3c33311fd2e7a8915a6eac0c182fcd9213f82d2bea8091ede89f520c0e78"
+    },
+    {
+      "name": "gallery-052.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "5c8370041eafc0b6abd6e7c87a796b81a395684bd7fb27632984263e17cec56a"
+    },
+    {
+      "name": "gallery-053.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "41f00e437bf76d1d590171508dfd2917d76aceede6bed965a03aeee679e0d7cd"
+    },
+    {
+      "name": "gallery-054.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "0fb584922dbf50d5833e68bca91e7cc8689aa7273f4aaeb455058053a4ba9e33"
+    },
+    {
+      "name": "gallery-055.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "eedf2518f21e7c7ce2057e5ffb6fc0de685c7bbd4eb2945d30132d17e34f7178"
+    },
+    {
+      "name": "gallery-056.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "745ec6499f8abc9b40874180d8e541008c16452216092a04578e7c242cf5f415"
+    },
+    {
+      "name": "gallery-057.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "dac9ef3de0da2ad2574c83e6c1583d860106b22bfd1c486473dafd08df458621"
+    },
+    {
+      "name": "gallery-058.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "72ad3f813cf75f5a95a70e2ad639801c83b38fcc5857e015fb2277d10ebf3a12"
+    },
+    {
+      "name": "gallery-059.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "1818ac320759dd651235fc03f79f6b4650d1ec95dc6409fbc94b2db8e6d7a680"
+    },
+    {
+      "name": "gallery-060.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "97287f065a9d6ab740a0918e7edbda9b9594352e4d9ccd2997a5327c58dc3e03"
+    },
+    {
+      "name": "gallery-061.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "303f484901289754eff7545444f71fe9b7ba46b48d0cca272dd56818d37f5a89"
+    },
+    {
+      "name": "gallery-062.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "2bad32c23438a513f11468bdc77e7296a7f3d2f4ea87ad84ed17096c99214eff"
+    },
+    {
+      "name": "gallery-063.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "9c7af3b2a5ab16695ccffe2c9db17b931f34c4e432a51ca098c895fabafcd6ec"
+    },
+    {
+      "name": "gallery-064.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "9ded8a52e7a4326826a112da40e7d71815bf95eddd77b64060c72b2cc345b459"
+    },
+    {
+      "name": "gallery-065.npy",
+      "rows": 51200,
+      "bytes": 209715328,
+      "sha256": "6b310c6ef117d37d3fdba09d0f0105ccf5d60230b226eef729fef7c4c1504ef6"
+    },
+    {
+      "name": "gallery-066.npy",
+      "rows": 31719,
+      "bytes": 129921152,
+      "sha256": "8f3d9d03f51cbfb4b86588120cc14ee793cb9e5f58a41a729beccec5d2dce9c9"
+    }
+  ]
+}

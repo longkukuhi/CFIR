@@ -10,6 +10,7 @@
   <a href="https://arxiv.org/abs/2402.15276">arXiv</a> &nbsp;·&nbsp;
   <a href="#model-weights">Weights</a> &nbsp;·&nbsp;
   <a href="#quick-start">Usage</a> &nbsp;·&nbsp;
+  <a href="#reproduce-the-atomic-base-result">Evaluation</a> &nbsp;·&nbsp;
   <a href="#citation">BibTeX</a>
 </p>
 
@@ -60,7 +61,25 @@ AToMiC Base has 9,873 test queries and 3,410,919 images. Both runs below retriev
 | CFIR-L · SIGIR 2024, Table 1 | 0.081 | 55.68% |
 | M3 · with gallery calibration from training queries | **0.0820** | **56.64%** |
 
-To check the scores from the saved rankings, run `python reproduction/score_ranks.py`. The benchmark instructions cover preparation of the gallery calibration file. [Full evaluation instructions](reproduction/RUN_ATOMIC.md) · [Per-run results](reproduction/README.md)
+## Reproduce the AToMiC Base result
+
+Use the released checkpoint to search all 3,410,919 images and generate fresh rankings for the 9,873 test queries. The two preparation scripts verify the frozen gallery (14.11 GB), query inputs, judgments and training-derived calibration against the repository checksums. [Installation and hardware options](reproduction/RUN_ATOMIC.md#install)
+
+The evaluation bundle is being prepared for Hugging Face. If you already have the files, use the [local preparation instructions](reproduction/RUN_ATOMIC.md#prepare-from-local-files). For a hosted copy, set `CFIR_DATA_BASE_URL` to the directory containing the benchmark files before running the commands below. [Data preparation](reproduction/RUN_ATOMIC.md#download-the-models-and-prepare-the-data)
+
+```sh
+curl -fL --retry 3 -o cfir-m3.safetensors https://github.com/longkukuhi/CFIR/releases/download/cfir-m3-v1.0/cfir-m3.safetensors
+curl -fL --retry 3 -o beit3_large_itc_patch16_224.pth https://github.com/addf400/files/releases/download/beit3/beit3_large_itc_patch16_224.pth
+curl -fL --retry 3 -o beit3.spm https://github.com/addf400/files/releases/download/beit3/beit3.spm
+
+python reproduction/prepare_gallery.py --data data/atomic-base
+python reproduction/prepare_queries.py --data data/atomic-base
+python reproduction/run_atomic_base.py --data data/atomic-base \
+  --checkpoint cfir-m3.safetensors --pretrained beit3_large_itc_patch16_224.pth \
+  --tokenizer beit3.spm --gallery-device cpu --output results/atomic-base
+```
+
+The reference output in `results/atomic-base/metrics.json` is **0.082022 MRR@10** and **56.639% Recall@1000** (5,592 hits). To check the scores from the published rankings alone, run `python3 reproduction/score_ranks.py`. [NIST cross-check](reproduction/RUN_ATOMIC.md#re-evaluate-saved-rankings-with-nist-trec_eval) · [Per-run results](reproduction/README.md)
 
 ## Contact
 

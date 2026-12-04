@@ -1,0 +1,12 @@
+AToMiC Base CFIR evaluation inputs
+
+Sources: TREC AToMiC (Jheng-Hong Yang et al., SIGIR 2023), English Wikipedia contributors, WIT (Srinivasan et al.) and the CFIR authors (Long et al., SIGIR 2024).
+https://doi.org/10.1145/3539618.3591903
+https://github.com/TREC-AToMiC/AToMiC
+https://huggingface.co/datasets/TREC-AToMiC/AToMiC-Texts-v0.2
+https://huggingface.co/datasets/TREC-AToMiC/AToMiC-Qrels-v0.2
+https://github.com/google-research-datasets/wit
+https://github.com/longkukuhi/CFIR
+
+Data adaptations are licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Retain this notice on redistribution. The original English Wikipedia contributors are attributed on the history page of each source article.
+The CFIR authors produced the entity lists, summaries, tokenized views and train-query gallery calibration. The aligned test judgments identify the relevant gallery item. No test result or rank is included. The accompanying sources.tsv links to the individual source pages.
