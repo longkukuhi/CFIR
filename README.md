@@ -16,6 +16,16 @@
 CFIR finds images for long passages. It uses the entities in a passage to gather candidate images, then ranks those candidates against a summary of the passage. Both stages share the same image index.
 
 <p align="center">
+  <a href="assets/cfir-retrieval-pipeline.svg">
+    <picture>
+      <source media="(max-width: 700px)" srcset="assets/cfir-retrieval-pipeline-compact.svg">
+      <img src="assets/cfir-retrieval-pipeline.svg" width="860" alt="CFIR retrieval pipeline. Named entities select candidate images from cached top-K lists. A summary of the same document ranks the candidates by dot product using the shared image embedding cache.">
+    </picture>
+  </a>
+  <br><sub><a href="https://arxiv.org/html/2402.15276v3#S2.F3">See the original CFIR architecture in Figure 3 of the paper.</a></sub>
+</p>
+
+<p align="center">
   <a href="assets/tribute-in-light-retrieval.png"><img src="assets/tribute-in-light-teaser.png" width="860" alt="A 398-token passage on New York’s Tribute in Light is summarized in 56 tokens. Of the three photographs shown after re-ranking, the target is ranked first."></a>
   <br><sub><a href="assets/tribute-in-light-retrieval.png">View the full retrieval example from Figure 7 of the paper.</a></sub>
 </p>

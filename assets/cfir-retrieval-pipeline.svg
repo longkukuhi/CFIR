@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="398" viewBox="0 0 860 398" role="img" aria-labelledby="title desc">
+<title id="title">CFIR retrieval architecture</title>
+<desc id="desc">A long document supplies named entities and a summary. The entity index returns a top-K image list for each entity. Their union supplies the candidates. The summary embedding ranks them by dot product using the same precomputed image vectors.</desc>
+<defs><marker id="s" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#486473"/></marker><marker id="g" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#aa793f"/></marker><marker id="t" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#358575"/></marker></defs>
+<rect x="1" y="1" width="858" height="396" rx="10" fill="#fcfcf8" stroke="#cfd8d5"/>
+<rect x="287" y="15" width="286" height="53" rx="6" fill="#ffffff" stroke="#bbc9c8"/>
+<g transform="translate(306 22)">
+<path d="M2 1H22L31 10V38H2Z" fill="#ffffff" stroke="#486473" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M22 1V10H31" fill="none" stroke="#486473" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="7" y="14" width="15" height="3" rx="0" fill="#b6d8cf" stroke="none"/>
+<path d="M8 21H25M8 26H20M8 31H24" fill="none" stroke="#8c9ba1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="352" y="38" fill="#162e3c" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700">Long document</text>
+<text x="352" y="57" fill="#566875" font-family="Georgia, 'Liberation Serif', serif" font-size="15" font-weight="400" font-style="italic">Tribute in Light</text>
+<path d="M430 68V81H208V101" fill="none" stroke="#aa793f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<path d="M430 81H652V101" fill="none" stroke="#358575" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#t)"/>
+<circle cx="430" cy="81" r="3" fill="#486473"/>
+<rect x="22" y="104" width="372" height="174" rx="5" fill="#fbf5e9" stroke="#e2d3bb"/>
+<rect x="23" y="104" width="370" height="3" rx="0" fill="#aa793f" stroke="none"/>
+<text x="40" y="128" fill="#87531f" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1.3">STAGE 1  /  COARSE</text>
+<text x="40" y="158" fill="#162e3c" font-family="Georgia, 'Liberation Serif', serif" font-size="26" font-weight="400">Entity-based ranking</text>
+<path d="M40 169H376" fill="none" stroke="#e2d3bb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="466" y="104" width="372" height="174" rx="5" fill="#edf5f0" stroke="#c7dacf"/>
+<rect x="467" y="104" width="370" height="3" rx="0" fill="#358575" stroke="none"/>
+<text x="484" y="128" fill="#13695e" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1.3">STAGE 2  /  FINE</text>
+<text x="484" y="158" fill="#162e3c" font-family="Georgia, 'Liberation Serif', serif" font-size="26" font-weight="400">Summary-based re-ranking</text>
+<path d="M484 169H820" fill="none" stroke="#c7dacf" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(45 181)">
+<rect x="1" y="4" width="31" height="9" rx="3" fill="#f2dec1" stroke="#b68b54"/>
+<rect x="1" y="20" width="17" height="9" rx="3" fill="#fff" stroke="#b68b54"/>
+<rect x="21" y="20" width="13" height="9" rx="3" fill="#f2dec1" stroke="#b68b54"/>
+</g>
+<text x="96" y="199" fill="#162e3c" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700">Named entities</text>
+<text x="96" y="220" fill="#435968" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400">spaCy extracts “Tribute in Light”.</text>
+<g transform="translate(45 232)">
+<rect x="1" y="3" width="8" height="7" rx="1" fill="#f2dfc1" stroke="none"/>
+<rect x="12" y="3" width="8" height="7" rx="1" fill="#c49761" stroke="none"/>
+<rect x="23" y="3" width="8" height="7" rx="1" fill="#a36b34" stroke="none"/>
+<rect x="1" y="14" width="8" height="7" rx="1" fill="#c49761" stroke="none"/>
+<rect x="12" y="14" width="8" height="7" rx="1" fill="#a36b34" stroke="none"/>
+<rect x="23" y="14" width="8" height="7" rx="1" fill="#f2dfc1" stroke="none"/>
+<path d="M2 27V31H31V27" fill="none" stroke="#87531f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="96" y="250" fill="#162e3c" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700">Union of top-K image lists</text>
+<text x="96" y="270" fill="#435968" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400">Look up one cached list per entity.</text>
+<g transform="translate(489 181)">
+<rect x="2" y="1" width="29" height="33" rx="2" fill="#fff" stroke="#358575"/>
+<path d="M8 9H25M8 15H23M8 21H19" fill="none" stroke="#358575" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="8" y="26" width="15" height="3" rx="0" fill="#a8d3c5" stroke="none"/>
+</g>
+<text x="540" y="199" fill="#162e3c" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700">Summary embedding</text>
+<text x="540" y="220" fill="#435968" font-family="Arial, Helvetica, sans-serif" font-size="15.5" font-weight="400">BART summary → D-BEiT-3 text encoder</text>
+<g transform="translate(489 234)">
+<rect x="7" y="2" width="28" height="6" rx="0" fill="#13695e" stroke="none"/>
+<rect x="7" y="14" width="21" height="6" rx="0" fill="#69a997" stroke="none"/>
+<rect x="7" y="26" width="13" height="6" rx="0" fill="#a5cbbd" stroke="none"/>
+<rect x="0" y="2" width="3" height="6" rx="0" fill="#13695e" stroke="none"/>
+<rect x="0" y="14" width="3" height="6" rx="0" fill="#13695e" stroke="none"/>
+<rect x="0" y="26" width="3" height="6" rx="0" fill="#13695e" stroke="none"/>
+</g>
+<text x="540" y="250" fill="#162e3c" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700">Rank candidate images</text>
+<text x="540" y="270" fill="#435968" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400">Score by dot product with the summary.</text>
+<path d="M395 246H463" fill="none" stroke="#486473" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#s)"/>
+<text x="430" y="235" fill="#486473" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Candidates</text>
+<path d="M210 325V281" fill="none" stroke="#486473" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#s)" stroke-dasharray="4 4"/>
+<path d="M650 325V281" fill="none" stroke="#486473" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#s)" stroke-dasharray="4 4"/>
+<text x="222" y="304" fill="#435968" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400">Build entity lists</text>
+<text x="638" y="304" fill="#435968" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="end">Read candidate vectors</text>
+<rect x="105" y="325" width="650" height="55" rx="5" fill="#162e3c" stroke="#162e3c"/>
+<g transform="translate(125 335)">
+<path d="M2 7C2 0 36 0 36 7V28C36 35 2 35 2 28Z" fill="#25434f" stroke="#b6d9d2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2 7C2 14 36 14 36 7M2 17C2 24 36 24 36 17" fill="none" stroke="#b6d9d2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="178" y="358" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">Shared image embedding cache</text>
+<path d="M536 337V369" fill="none" stroke="#49626c" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="553" y="349" fill="#deeee9" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400">Image gallery encoded once</text>
+<text x="553" y="369" fill="#deeee9" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400">by the frozen image encoder</text>
+</svg>

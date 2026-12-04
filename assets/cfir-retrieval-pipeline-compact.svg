@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="404" height="530" viewBox="0 0 404 530" role="img" aria-labelledby="title desc">
+<title id="title">CFIR retrieval architecture</title>
+<desc id="desc">A long document supplies named entities and a summary. The entity index returns a top-K image list for each entity. Their union supplies the candidates. The summary embedding ranks them by dot product using the same precomputed image vectors.</desc>
+<defs><marker id="s" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#486473"/></marker><marker id="g" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#aa793f"/></marker><marker id="t" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#358575"/></marker></defs>
+<rect x="1" y="1" width="402" height="528" rx="10" fill="#fcfcf8" stroke="#cfd8d5"/>
+<rect x="49" y="14" width="295" height="56" rx="5" fill="#fff" stroke="#bbc9c8"/>
+<g transform="translate(62 23)">
+<path d="M2 1H22L31 10V38H2Z" fill="#ffffff" stroke="#486473" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M22 1V10H31" fill="none" stroke="#486473" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="7" y="14" width="15" height="3" rx="0" fill="#b6d8cf" stroke="none"/>
+<path d="M8 21H25M8 26H20M8 31H24" fill="none" stroke="#8c9ba1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="107" y="39" fill="#162e3c" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700">Long document</text>
+<text x="107" y="60" fill="#566875" font-family="Georgia, 'Liberation Serif', serif" font-size="16" font-weight="400" font-style="italic">Tribute in Light</text>
+<path d="M113 70V91" fill="none" stroke="#aa793f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#g)"/>
+<path d="M344 43H383V356H362" fill="none" stroke="#358575" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#t)"/>
+<rect x="41" y="94" width="319" height="142" rx="5" fill="#fbf5e9" stroke="#e2d3bb"/>
+<rect x="42" y="94" width="317" height="3" rx="0" fill="#aa793f" stroke="none"/>
+<text x="55" y="116" fill="#87531f" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="1.0">STAGE 1  /  COARSE</text>
+<text x="55" y="144" fill="#162e3c" font-family="Georgia, 'Liberation Serif', serif" font-size="23" font-weight="400">Entity-based ranking</text>
+<path d="M55 153H346" fill="none" stroke="#e2d3bb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="41" y="272" width="319" height="142" rx="5" fill="#edf5f0" stroke="#c7dacf"/>
+<rect x="42" y="272" width="317" height="3" rx="0" fill="#358575" stroke="none"/>
+<text x="55" y="294" fill="#13695e" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="1.0">STAGE 2  /  FINE</text>
+<text x="55" y="322" fill="#162e3c" font-family="Georgia, 'Liberation Serif', serif" font-size="23" font-weight="400">Summary-based re-ranking</text>
+<path d="M55 331H346" fill="none" stroke="#c7dacf" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(55 164)">
+<rect x="1" y="4" width="31" height="9" rx="3" fill="#f2dec1" stroke="#b68b54"/>
+<rect x="1" y="20" width="17" height="9" rx="3" fill="#fff" stroke="#b68b54"/>
+<rect x="21" y="20" width="13" height="9" rx="3" fill="#f2dec1" stroke="#b68b54"/>
+</g>
+<text x="103" y="185" fill="#162e3c" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">Extract entities with spaCy</text>
+<g transform="translate(55 199)">
+<rect x="1" y="3" width="8" height="7" rx="1" fill="#f2dfc1" stroke="none"/>
+<rect x="12" y="3" width="8" height="7" rx="1" fill="#c49761" stroke="none"/>
+<rect x="23" y="3" width="8" height="7" rx="1" fill="#a36b34" stroke="none"/>
+<rect x="1" y="14" width="8" height="7" rx="1" fill="#c49761" stroke="none"/>
+<rect x="12" y="14" width="8" height="7" rx="1" fill="#a36b34" stroke="none"/>
+<rect x="23" y="14" width="8" height="7" rx="1" fill="#f2dfc1" stroke="none"/>
+<path d="M2 27V31H31V27" fill="none" stroke="#87531f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="103" y="221" fill="#162e3c" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">Union the cached top-K lists</text>
+<path d="M202 237V269" fill="none" stroke="#486473" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#s)"/>
+<text x="212" y="259" fill="#435968" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400">Candidate IDs</text>
+<g transform="translate(55 341)">
+<rect x="2" y="1" width="29" height="33" rx="2" fill="#fff" stroke="#358575"/>
+<path d="M8 9H25M8 15H23M8 21H19" fill="none" stroke="#358575" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="8" y="26" width="15" height="3" rx="0" fill="#a8d3c5" stroke="none"/>
+</g>
+<text x="103" y="357" fill="#162e3c" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">Encode the BART summary</text>
+<text x="103" y="375" fill="#435968" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400">D-BEiT-3 text encoder</text>
+<g transform="translate(55 383)">
+<rect x="7" y="2" width="28" height="6" rx="0" fill="#13695e" stroke="none"/>
+<rect x="7" y="14" width="21" height="6" rx="0" fill="#69a997" stroke="none"/>
+<rect x="7" y="26" width="13" height="6" rx="0" fill="#a5cbbd" stroke="none"/>
+<rect x="0" y="2" width="3" height="6" rx="0" fill="#13695e" stroke="none"/>
+<rect x="0" y="14" width="3" height="6" rx="0" fill="#13695e" stroke="none"/>
+<rect x="0" y="26" width="3" height="6" rx="0" fill="#13695e" stroke="none"/>
+</g>
+<text x="103" y="399" fill="#162e3c" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">Rank by dot product</text>
+<path d="M81 459H19V214H38" fill="none" stroke="#486473" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#s)" stroke-dasharray="4 4"/>
+<path d="M19 395H38" fill="none" stroke="#486473" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#s)" stroke-dasharray="4 4"/>
+<circle cx="19" cy="395" r="3" fill="#486473"/>
+<text x="202" y="437" fill="#435968" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="middle">Both stages read the same image vectors.</text>
+<rect x="33" y="459" width="338" height="54" rx="5" fill="#162e3c" stroke="#162e3c"/>
+<g transform="translate(43 470)">
+<path d="M2 7C2 0 36 0 36 7V28C36 35 2 35 2 28Z" fill="#25434f" stroke="#b6d9d2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2 7C2 14 36 14 36 7M2 17C2 24 36 24 36 17" fill="none" stroke="#b6d9d2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="89" y="482" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="700">Shared image embedding cache</text>
+<text x="89" y="502" fill="#deeee9" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400">Gallery images encoded once</text>
+</svg>
