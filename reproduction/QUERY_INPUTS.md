@@ -1,9 +1,9 @@
 # AToMiC Base query inputs
 
-Run the preparation script on the evaluation machine with Python 3.11. For an online download, set `CFIR_DATA_BASE_URL` to the Hugging Face **resolve directory** containing `atomic-base-test-inputs.zip` and `atomic-base-csls-k10.npy`. Copy the download URL for one of those files and remove the filename and any query string. A resolve URL can point to a specific dataset commit and subdirectory. Passing `--base-url` overrides the environment setting.
+Run the preparation script on the evaluation machine with Python 3.11. It downloads `atomic-base-test-inputs.zip` and `atomic-base-csls-k10.npy` from the pinned Hugging Face revision and verifies the resulting query inputs. For a mirror, point `--base-url` or `CFIR_DATA_BASE_URL` at the directory containing those files. [Evaluation data on Hugging Face](https://huggingface.co/datasets/longkuku/CFIR-AToMiC-Base)
 
 ```sh
-python3 reproduction/prepare_queries.py --data data/atomic-base --base-url "$CFIR_DATA_BASE_URL"
+python3 reproduction/prepare_queries.py --data data/atomic-base
 ```
 
 For offline preparation, place those two files in a local directory and run the commands below. The script extracts the inputs and checks each file against the [query manifest](query_manifest.json).

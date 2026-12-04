@@ -19,7 +19,7 @@ python -m pip install numpy==2.4.6 sentencepiece==0.2.1 safetensors==0.8.0
 
 Run the following commands from the repository root. The first file is the CFIR model. The second provides Microsoft's pretrained BEiT-3 Large ITC encoder, which the reference run combines with the trained encoder for entity retrieval. Both use the same SentencePiece tokenizer. [CFIR model release](https://github.com/longkukuhi/CFIR/releases/tag/cfir-m3-v1.0) · [Upstream model and tokenizer](https://github.com/microsoft/unilm/tree/master/beit3#pretrained-models)
 
-The authors' benchmark bundle is being prepared for Hugging Face. To use an available mirror, set `CFIR_DATA_BASE_URL` to the download directory containing `gallery_ids.json`, the gallery shards and the query packages. For a Hugging Face dataset, copy the download URL for `gallery_ids.json` at the chosen revision and remove the trailing `/gallery_ids.json` and any query string. Export the resulting URL in the same shell before running the preparation commands. Both scripts also accept `--base-url`. Readers with a local copy can use the offline commands below.
+The preparation scripts download the benchmark files from a pinned public Hugging Face revision. The standard evaluation requires no dataset login. For a local copy, use the offline instructions below. For a mirror, set `CFIR_DATA_BASE_URL` to its download directory or pass `--base-url` to either preparation command. [Fixed dataset revision on Hugging Face](https://huggingface.co/datasets/longkuku/CFIR-AToMiC-Base/tree/63fb2a37a3b31cead78071b7f8d6f1e7c4cb3883)
 
 ```sh
 curl -fL --retry 3 -o cfir-m3.safetensors https://github.com/longkukuhi/CFIR/releases/download/cfir-m3-v1.0/cfir-m3.safetensors
@@ -61,7 +61,7 @@ The command above keeps the 14 GB FP32 gallery in host RAM and sends blocks to C
 |:---|---:|---:|---:|---:|
 | M3, 10,000 candidates per entity | 1,484 | 5,592 | 0.082022 | 56.639% |
 
-On an RTX 5090 with the gallery in host RAM, the full run took 47 min 56 s. The search process reached 21.13 GiB of resident host memory. All 9,873,000 returned image positions and their FP32 scores matched the reference rankings exactly. NIST `trec_eval` reported 0.0820 MRR@10 and 0.5664 Recall@1000 at its default four-decimal precision.
+With the inputs already on disk, the RTX 5090 run took 47 min 56 s from checksum verification through NIST evaluation with the gallery in host RAM. The search process reached 21.13 GiB of resident host memory. All 9,873,000 returned gallery row indices and their FP32 scores were byte-for-byte identical to the reference rankings. NIST `trec_eval` reported 0.0820 MRR@10 and 0.5664 Recall@1000 at its default four-decimal precision.
 
 `results/atomic-base/` contains `rankings.npz` (gallery row indices, scores and candidate counts), `test_query_ids.json`, `positive_ranks.jsonl` and `metrics.json`. The evaluator includes all 9,873 queries in the denominator and resolves equal scores by ascending gallery row. It compares its output with the [recorded evaluation](receipts/m3_rich3_k10k.json).
 
@@ -98,3 +98,5 @@ python reproduction/build_calibration.py --data data/atomic-base \
   --train-sample data/atomic-base/calibration-train \
   --checkpoint cfir-m3.safetensors --output results/rebuilt-calibration.npy
 ```
+
+On the reference RTX 5090, rebuilding the array from the released weights, training sample and gallery took 10 min 27 s. The output was byte-for-byte identical to the benchmark calibration (SHA-256 `a8436f6aa8bd29376514f55a02733ea0b0fe174e5d0f7a39c068d2c71b42e89a`).

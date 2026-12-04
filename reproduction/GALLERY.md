@@ -1,9 +1,9 @@
 # AToMiC Base image gallery
 
-The full gallery and its ordered image identifiers total 14.11 GB. Prepare the files on the machine that will run retrieval. Set `CFIR_DATA_BASE_URL` to the Hugging Face **resolve directory** containing `gallery_ids.json` and the 67 `gallery-*.npy` files. Copy a file's download URL and remove the filename and any query string. You can pin the directory to a dataset commit or use `--base-url` to override the environment setting.
+The full gallery and its ordered image identifiers total 14.11 GB. Run the preparation script on the evaluation machine to download the files from the pinned Hugging Face revision and verify their checksums. For a mirror, pass `--base-url` or set `CFIR_DATA_BASE_URL` to the directory containing the files. [Gallery on Hugging Face](https://huggingface.co/datasets/longkuku/CFIR-AToMiC-Base)
 
 ```sh
-python3 reproduction/prepare_gallery.py --data data/atomic-base --base-url "$CFIR_DATA_BASE_URL"
+python3 reproduction/prepare_gallery.py --data data/atomic-base
 ```
 
 For a local copy of the assets, place the IDs and shards in a directory. The shards can also be in its `gallery/` subdirectory. To install them and check the prepared gallery entirely offline, run these commands.

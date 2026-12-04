@@ -63,9 +63,7 @@ AToMiC Base has 9,873 test queries and 3,410,919 images. Both runs below retriev
 
 ## Reproduce the AToMiC Base result
 
-Use the released checkpoint to search all 3,410,919 images and generate fresh rankings for the 9,873 test queries. The two preparation scripts verify the frozen gallery (14.11 GB), query inputs, judgments and training-derived calibration against the repository checksums. [Installation and hardware options](reproduction/RUN_ATOMIC.md#install)
-
-The evaluation bundle is being prepared for Hugging Face. If you already have the files, use the [local preparation instructions](reproduction/RUN_ATOMIC.md#prepare-from-local-files). For a hosted copy, set `CFIR_DATA_BASE_URL` to the directory containing the benchmark files before running the commands below. [Data preparation](reproduction/RUN_ATOMIC.md#download-the-models-and-prepare-the-data)
+Run these commands on a CUDA-enabled machine. The preparation scripts download the ordered gallery (14.11 GB), test queries, relevance judgments and calibration from a fixed Hugging Face revision and verify their SHA-256 checksums. The final command uses the released model to generate fresh rankings for all 9,873 queries. [Evaluation data on Hugging Face](https://huggingface.co/datasets/longkuku/CFIR-AToMiC-Base) · [Installation and hardware options](reproduction/RUN_ATOMIC.md#install) · [Offline preparation](reproduction/RUN_ATOMIC.md#prepare-from-local-files)
 
 ```sh
 curl -fL --retry 3 -o cfir-m3.safetensors https://github.com/longkukuhi/CFIR/releases/download/cfir-m3-v1.0/cfir-m3.safetensors

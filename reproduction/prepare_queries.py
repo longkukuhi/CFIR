@@ -11,6 +11,8 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
+from atomic_assets import DATASET_URL
+
 TEXT_REPO = "TREC-AToMiC/AToMiC-Texts-v0.2"
 TEXT_REV = "72a73be2064bae0109a168fb8355fcf4ca3bfe2e"
 QRELS_REPO = "TREC-AToMiC/AToMiC-Qrels-v0.2"
@@ -181,8 +183,8 @@ def verified_directory(path, members):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, required=True, help="Shared AToMiC Base input directory")
-    parser.add_argument("--base-url", default=os.environ.get("CFIR_DATA_BASE_URL"),
-                        help="Download directory URL; defaults to the CFIR_DATA_BASE_URL environment variable")
+    parser.add_argument("--base-url", default=os.environ.get("CFIR_DATA_BASE_URL") or DATASET_URL,
+                        help="Mirror URL (default: pinned Hugging Face data, override with CFIR_DATA_BASE_URL)")
     parser.add_argument("--asset-dir", type=Path, help="Local directory containing the downloaded query assets")
     parser.add_argument("--verify-only", action="store_true", help="Verify installed inputs offline")
     parser.add_argument("--with-training-sample", action="store_true",

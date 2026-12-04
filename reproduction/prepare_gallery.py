@@ -11,6 +11,8 @@ import time
 from urllib.error import HTTPError, URLError
 from urllib.request import urlopen
 
+from atomic_assets import DATASET_URL
+
 
 MANIFEST = Path(__file__).with_name("gallery_manifest.json")
 CHUNK = 4 * 1024 * 1024
@@ -66,8 +68,8 @@ def download(url, destination, record):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, required=True, help="Evaluation data directory")
-    parser.add_argument("--base-url", default=os.environ.get("CFIR_DATA_BASE_URL"),
-                        help="Download directory URL; defaults to the CFIR_DATA_BASE_URL environment variable")
+    parser.add_argument("--base-url", default=os.environ.get("CFIR_DATA_BASE_URL") or DATASET_URL,
+                        help="Mirror URL (default: pinned Hugging Face data, override with CFIR_DATA_BASE_URL)")
     parser.add_argument("--asset-dir", type=Path, help="Local directory containing the downloaded gallery assets")
     parser.add_argument("--verify-only", action="store_true", help="Verify existing files offline")
     args = parser.parse_args()
