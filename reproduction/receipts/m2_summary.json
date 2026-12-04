@@ -1,0 +1,22 @@
+{
+  "queries": 9873,
+  "gallery_images": 3410919,
+  "empty": 0,
+  "hits10": 1103,
+  "hits1000": 5353,
+  "MRR_at_10": 0.0594996535364204,
+  "recall_at_1000": 0.5421857591410919,
+  "NIST_trec_eval": {
+    "MRR_at_10": 0.0595,
+    "recall_at_1000": 0.5422,
+    "full_query_denominator": true,
+    "commit": "5a3423cf19024371c2ca8c666ac70d83b4a36b71"
+  },
+  "sha256": {
+    "Atomic_qrels_test.json": "f8bba1b8ad0e9d82ac72240872c9368d577e7894a98cc1f719f2f0fcfb63e2a4",
+    "retrieval_image_ids.json": "5e7e501e38a48bf9c56e97f00df1059eec77b2c55862e2786211745ccdb44092",
+    "rankings.npz": "201d19559d7ef68716a908c935a2217350de026baca3efe64663871c346034c5",
+    "judged_positive_ranks.jsonl": "d2d5ec0574834d48036425645d20b1b6b4c61680ef2fe5f3c97254ee06332998",
+    "rank_order.trec": "323498946ff3bc688315017108cb9ffafd19af513f9067d660966da184b36e92"
+  }
+}

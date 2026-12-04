@@ -1,33 +1,56 @@
-# CFIR
+<h1 align="center">CFIR</h1>
 
-**CFIR: Fast and Effective Long-Text To Image Retrieval for Large Corpora**  
-Zijun Long, Xuri Ge, Richard McCreadie and Joemon M. Jose · SIGIR 2024
+<p align="center"><strong>Fast and Effective Long-Text To Image Retrieval for Large Corpora</strong></p>
 
-CFIR retrieves images from a large collection when the query is a full passage. It first ranks candidates using the entities mentioned in the passage, then re-ranks that shortlist using a summary of the query. The two stages share an image index. The paper evaluates this design on AToMiC, where a long query can describe several plausible images.
+<p align="center">Zijun Long · Xuri Ge · Richard McCreadie · Joemon M. Jose<br>
+<em>ACM SIGIR 2024</em></p>
 
-[Read the paper on arXiv](https://arxiv.org/abs/2402.15276) · [ACM publication](https://doi.org/10.1145/3626772.3657741)
+<p align="center">
+  <a href="https://doi.org/10.1145/3626772.3657741">ACM</a> &nbsp;·&nbsp;
+  <a href="https://arxiv.org/abs/2402.15276">arXiv</a> &nbsp;·&nbsp;
+  <a href="#model-weights">Weights</a> &nbsp;·&nbsp;
+  <a href="#quick-start">Usage</a> &nbsp;·&nbsp;
+  <a href="#citation">BibTeX</a>
+</p>
 
-## AToMiC Base reproduction
+CFIR finds images for long passages. It uses the entities in a passage to gather candidate images, then ranks those candidates against a summary of the passage. Both stages share the same image index.
 
-For this post-publication study, we trained a new text encoder (M2) with the image features held fixed. We evaluated it on all 9,873 AToMiC Base test queries and 3,410,919 gallery images. The table includes the original SIGIR 2024 results for reference.
-
-| Model and retrieval setting | MRR@10 | Recall@1000 |
-|---|---:|---:|
-| SIGIR 2024 · CFIR-L, two stages, 10,000 per entity (Table 1) | 0.081 | 55.68% |
-| Archived checkpoint · two stages, 10,000 per entity | 0.03834 | 37.729% |
-| M2 · two stages, 10,000 per entity, fused query | 0.07275 | 55.930% |
-| M2 · two stages, 15,000 per entity, fused query with entity-embedding and score blending | 0.07463 | 56.103% |
-| SIGIR 2024 · summary only, full gallery (Table 3) | 0.069 | 53.91% |
-| M2 · summary only, full gallery | 0.05950 | 54.219% |
-| M2 · fused query, full gallery | 0.07345 | 59.891% |
-
-The published CFIR-L uses a frozen entity encoder to retrieve candidates and a summary to re-rank them. M2’s 10,000-candidate setting uses the retrained encoder for entity retrieval. To re-rank candidates, it averages two query embeddings. Both include the page and section titles. One adds the summary and the other adds the section description. With this fused query, entity filtering reduced the number of images scored per query from 3,410,919 to 171,749 on average. Recall@1000 fell from 59.891% to 55.930%.
-
-We selected the M2 checkpoint on 2,000 validation queries. During development, we also examined 300 test queries to compare retrieval settings. We checked the reported test metrics against NIST `trec_eval` using all 9,873 queries.
+<p align="center">
+  <a href="assets/tribute-in-light-retrieval.png"><img src="assets/tribute-in-light-teaser.png" width="860" alt="A 398-token passage on New York’s Tribute in Light is summarized in 56 tokens. Of the three photographs shown after re-ranking, the target is ranked first."></a>
+  <br><sub><a href="assets/tribute-in-light-retrieval.png">View the full retrieval example from Figure 7 of the paper.</a></sub>
+</p>
 
 ## Model weights
 
-Model weights will be released soon.
+**[Download the CFIR text encoder (1.48 GB)](https://github.com/longkukuhi/CFIR/releases/download/cfir-m3-v1.0/cfir-m3.safetensors)** · [Release notes and SHA-256](https://github.com/longkukuhi/CFIR/releases/tag/cfir-m3-v1.0)
+
+`cfir-m3.safetensors` contains the trained text encoder. Use it with BEiT-3 Large ITC image embeddings to search your own gallery, or follow the [AToMiC Base evaluation](reproduction/RUN_ATOMIC.md) to reproduce the results below.
+
+## Quick start
+
+To search your own images on CPU, save the checkpoint and tokenizer in your working directory. Prepare `image_features.npy` with one normalized, 1,024-dimensional BEiT-3 Large ITC embedding per image. [Download the BEiT-3 tokenizer](https://github.com/addf400/files/releases/download/beit3/beit3.spm)
+
+```sh
+python -m pip install "torch>=2.1" numpy sentencepiece safetensors
+python use_checkpoint.py \
+  --weights cfir-m3.safetensors \
+  --tokenizer beit3.spm \
+  --gallery image_features.npy \
+  --query "Two beams of light above the New York skyline" --top-k 5
+```
+
+The example prints the five closest images, identified by their zero-based gallery row and cosine similarity. Use the row numbers to look up the images in your collection.
+
+## Results
+
+AToMiC Base has 9,873 test queries and 3,410,919 images. Both runs below retrieve up to 10,000 candidates per entity before re-ranking.
+
+| Two-stage retrieval | MRR@10 | Recall@1000 |
+|:---|---:|---:|
+| CFIR-L · SIGIR 2024, Table 1 | 0.081 | 55.68% |
+| M3 · with gallery calibration from training queries | **0.0820** | **56.64%** |
+
+To check the scores from the saved rankings, run `python reproduction/score_ranks.py`. The benchmark instructions cover preparation of the gallery calibration file. [Full evaluation instructions](reproduction/RUN_ATOMIC.md) · [Per-run results](reproduction/README.md)
 
 ## Contact
 
@@ -36,6 +59,9 @@ I completed my PhD at the University of Glasgow and have since left the universi
 — Zijun Long
 
 ## Citation
+
+<details>
+<summary>BibTeX</summary>
 
 ```bibtex
 @inproceedings{long2024cfir,
@@ -47,3 +73,5 @@ I completed my PhD at the University of Glasgow and have since left the universi
   doi       = {10.1145/3626772.3657741}
 }
 ```
+
+</details>
