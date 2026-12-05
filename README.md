@@ -9,6 +9,7 @@
   <a href="https://doi.org/10.1145/3626772.3657741">ACM</a> &nbsp;·&nbsp;
   <a href="https://arxiv.org/abs/2402.15276">arXiv</a> &nbsp;·&nbsp;
   <a href="#model-weights">Weights</a> &nbsp;·&nbsp;
+  <a href="#training-code">Training code</a> &nbsp;·&nbsp;
   <a href="#quick-start">Usage</a> &nbsp;·&nbsp;
   <a href="#reproduce-the-atomic-base-result">Evaluation</a> &nbsp;·&nbsp;
   <a href="#citation">BibTeX</a>
@@ -37,6 +38,10 @@ CFIR finds images for long passages. It uses the entities in a passage to gather
 
 `cfir-m3.safetensors` contains the trained text encoder. Use it with BEiT-3 Large ITC image embeddings to search your own gallery, or follow the [AToMiC Base evaluation](reproduction/RUN_ATOMIC.md) to reproduce the results below.
 
+## Training code
+
+[Browse the training scripts for the CFIR text encoder](training/).
+
 ## Quick start
 
 To search your own images on CPU, save the checkpoint and tokenizer in your working directory. Prepare `image_features.npy` with one normalized, 1,024-dimensional BEiT-3 Large ITC embedding per image. [Download the BEiT-3 tokenizer](https://github.com/addf400/files/releases/download/beit3/beit3.spm)
@@ -59,11 +64,11 @@ AToMiC Base has 9,873 test queries and 3,410,919 images. Both runs below retriev
 | Two-stage retrieval | MRR@10 | Recall@1000 |
 |:---|---:|---:|
 | CFIR-L · SIGIR 2024, Table 1 | 0.081 | 55.68% |
-| M3 · with gallery calibration from training queries | **0.0820** | **56.64%** |
+| CFIR (released code) | **0.0820** | **56.64%** |
 
 ## Reproduce the AToMiC Base result
 
-Run these commands on a CUDA-enabled machine. The preparation scripts download the ordered gallery (14.11 GB), test queries, relevance judgments and calibration from a fixed Hugging Face revision and verify their SHA-256 checksums. The final command uses the released model to generate fresh rankings for all 9,873 queries. [Evaluation data on Hugging Face](https://huggingface.co/datasets/longkuku/CFIR-AToMiC-Base) · [Installation and hardware options](reproduction/RUN_ATOMIC.md#install) · [Offline preparation](reproduction/RUN_ATOMIC.md#prepare-from-local-files)
+Run these commands on a CUDA-enabled machine. The preparation scripts download the ordered gallery (14.11 GB), test queries, relevance judgments and calibration from a fixed Hugging Face revision and verify their SHA-256 checksums. The final command ranks images for all 9,873 queries using the released weights and gallery calibration estimated from training queries. [Evaluation data on Hugging Face](https://huggingface.co/datasets/longkuku/CFIR-AToMiC-Base) · [Installation and hardware options](reproduction/RUN_ATOMIC.md#install) · [Offline preparation](reproduction/RUN_ATOMIC.md#prepare-from-local-files)
 
 ```sh
 curl -fL --retry 3 -o cfir-m3.safetensors https://github.com/longkukuhi/CFIR/releases/download/cfir-m3-v1.0/cfir-m3.safetensors
