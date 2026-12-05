@@ -34,7 +34,7 @@ CFIR finds images for long passages. It uses the entities in a passage to gather
 
 ## Model weights
 
-**[Download the CFIR text encoder (1.48 GB)](https://github.com/longkukuhi/CFIR/releases/download/cfir-m3-v1.0/cfir-m3.safetensors)** · [Release notes and SHA-256](https://github.com/longkukuhi/CFIR/releases/tag/cfir-m3-v1.0)
+**CFIR text encoder (1.48 GB)** · [Download from Hugging Face](https://huggingface.co/longkuku/CFIR/resolve/1608cee8a644a06056d85990d574fead76cf0b5d/cfir-m3.safetensors?download=true) · [Download from GitHub](https://github.com/longkukuhi/CFIR/releases/download/cfir-m3-v1.0/cfir-m3.safetensors) · [Release notes and SHA-256](https://github.com/longkukuhi/CFIR/releases/tag/cfir-m3-v1.0)
 
 `cfir-m3.safetensors` contains the trained text encoder. Use it with BEiT-3 Large ITC image embeddings to search your own gallery, or follow the [AToMiC Base evaluation](reproduction/RUN_ATOMIC.md) to reproduce the results below.
 
